@@ -1,0 +1,553 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   SOCIALY — Design tokens
+   A single duotone colour system (champagne gold + electric teal) drawn on a
+   warm, inky neutral base. Light and dark are tuned independently: the light
+   theme is paper-like and the dark theme is a deep lacquer, never inverse.
+--------------------------------------------------------------------------- */
+
+@layer base {
+  :root {
+    color-scheme: light;
+
+    --canvas: 243 240 233;
+    --canvas-deep: 234 230 220;
+    --surface: 233 230 222;
+    --elevated: 255 255 255;
+    --elevated-2: 250 248 243;
+
+    --ink: 24 35 42;
+    --ink-soft: 48 61 70;
+    --muted: 102 112 120;
+    --faint: 138 146 152;
+
+    --line: 223 217 205;
+    --line-strong: 202 195 181;
+
+    --brand: 178 139 78;
+    --brand-bright: 206 172 109;
+    --brand-deep: 124 91 43;
+    --brand-soft: 242 232 213;
+    --brand-wash: 178 139 78;
+
+    --on-brand: 28 21 11;
+
+    --accent: 22 142 131;
+    --accent-soft: 220 242 238;
+    --accent-deep: 13 104 96;
+
+    --success: 39 117 85;
+    --danger: 172 62 62;
+    --warning: 168 114 34;
+
+    /* Neutral wash used for hovers, dividers and inert plates. */
+    --wash: 24 35 42;
+
+    --shadow-key: 24 35 42;
+  }
+
+  .dark {
+    color-scheme: dark;
+
+    --canvas: 16 19 25;
+    --canvas-deep: 12 15 20;
+    --surface: 23 29 37;
+    --elevated: 32 39 49;
+    --elevated-2: 37 45 56;
+
+    --ink: 245 240 231;
+    --ink-soft: 222 226 230;
+    --muted: 168 177 188;
+    --faint: 128 138 150;
+
+    --line: 47 56 68;
+    --line-strong: 65 76 90;
+
+    --brand: 214 183 122;
+    --brand-bright: 240 219 178;
+    --brand-deep: 214 183 122;
+    --brand-soft: 55 46 30;
+    --brand-wash: 214 183 122;
+
+    --on-brand: 26 20 11;
+
+    --accent: 85 214 194;
+    --accent-soft: 22 55 54;
+    --accent-deep: 120 233 214;
+
+    --success: 111 211 168;
+    --danger: 240 138 134;
+    --warning: 235 189 116;
+
+    --wash: 255 255 255;
+
+    --shadow-key: 4 6 9;
+  }
+
+  * {
+    border-color: rgb(var(--line));
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: rgb(var(--canvas));
+    background-image:
+      radial-gradient(ellipse 120% 60% at 50% -28%, rgb(var(--brand) / 0.11), transparent 62%),
+      radial-gradient(ellipse 70% 42% at 92% 8%, rgb(var(--accent) / 0.05), transparent 58%);
+    background-attachment: fixed;
+    color: rgb(var(--ink));
+    font-family: Manrope, ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: 'ss01' 1, 'cv11' 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(ellipse 110% 58% at 50% -26%, rgb(var(--brand) / 0.1), transparent 60%),
+      radial-gradient(ellipse 64% 40% at 96% 4%, rgb(var(--accent) / 0.055), transparent 56%);
+  }
+
+  /* An almost invisible paper grain keeps large flat surfaces from feeling
+     like flat CSS fills, in both themes. */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+
+  .dark body::after {
+    opacity: 0.5;
+    mix-blend-mode: soft-light;
+  }
+
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+
+  ::selection {
+    background: rgb(var(--brand) / 0.26);
+    color: rgb(var(--ink));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--brand) / 0.9);
+    outline-offset: 2px;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+
+  img,
+  video {
+    color: transparent;
+    max-width: 100%;
+  }
+
+  /* One optical stroke weight for the whole product; filled states are
+     expressed through colour and plate, not through heavier outlines. */
+  svg.lucide {
+    stroke-width: 1.7;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* ---------------- Type scale ---------------- */
+
+  .font-display {
+    font-family: 'Instrument Serif', 'Fraunces', Georgia, serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+  }
+
+  .display-xl {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2.6rem, 1.6rem + 4vw, 4.5rem);
+    line-height: 0.96;
+    letter-spacing: -0.025em;
+  }
+
+  .page-title {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.1rem);
+    line-height: 1;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .auth-title {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 1.5rem + 2.2vw, 2.7rem);
+    line-height: 1;
+    letter-spacing: -0.024em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgb(var(--muted));
+  }
+
+  .eyebrow::before {
+    content: '';
+    height: 1px;
+    width: 1.15rem;
+    background: linear-gradient(90deg, rgb(var(--brand) / 0.95), rgb(var(--brand) / 0.1));
+  }
+
+  .eyebrow-bare::before {
+    display: none;
+  }
+
+  .numeric {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+  }
+
+  /* ---------------- Surfaces ---------------- */
+
+  /* Glass is used deliberately: navigation, floating menus, modals and
+     controls that sit over media. Content cards stay solid. */
+  .glass {
+    @apply border border-line/80 bg-canvas/[0.78] shadow-nav backdrop-blur-2xl backdrop-saturate-150 dark:bg-[#11161d]/[0.86];
+  }
+
+  .glass-strong {
+    @apply border border-line/90 bg-elevated/[0.92] shadow-lift backdrop-blur-2xl backdrop-saturate-150 dark:bg-[#1a212b]/[0.94];
+  }
+
+  .surface-card {
+    @apply relative rounded-[1.35rem] border border-line bg-elevated shadow-card;
+  }
+
+  .dark .surface-card {
+    @apply border-line/90;
+  }
+
+  /* Hairline of light along the top edge — the signature of the card system. */
+  .surface-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(255 255 255 / 0.85) 22%,
+      rgb(var(--brand) / 0.28) 52%,
+      transparent
+    );
+    opacity: 0.9;
+  }
+
+  .dark .surface-card::before {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(255 255 255 / 0.09) 24%,
+      rgb(var(--brand) / 0.22) 54%,
+      transparent
+    );
+  }
+
+  .surface-soft {
+    @apply rounded-2xl border border-line/80 bg-surface/55 dark:bg-white/[0.028];
+  }
+
+  .plate {
+    @apply rounded-2xl border border-line/80 bg-elevated-2/70 dark:bg-white/[0.025];
+  }
+
+  .auth-card {
+    @apply relative rounded-[1.35rem] border border-line bg-elevated p-6 shadow-card sm:p-8;
+  }
+
+  .auth-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background:
+      radial-gradient(circle at 100% 0%, rgb(var(--brand) / 0.07), transparent 38%),
+      linear-gradient(180deg, rgb(var(--brand) / 0.025), transparent 40%);
+  }
+
+  /* ---------------- Form controls ---------------- */
+
+  .field-label {
+    @apply mb-2 block text-[10px] font-bold uppercase tracking-[0.16em] text-muted;
+  }
+
+  .field-base {
+    @apply w-full rounded-[0.9rem] border border-line bg-elevated px-4 py-3 text-[15px] text-ink shadow-[inset_0_1px_2px_rgb(24_35_42/0.04)] transition-all duration-200 placeholder:text-faint/80 hover:border-line-strong focus:border-brand focus:outline-none focus:ring-[3px] focus:ring-brand/15 disabled:cursor-not-allowed disabled:bg-surface/60 disabled:text-muted;
+  }
+
+  .dark .field-base {
+    @apply bg-[#171d25] shadow-[inset_0_1px_0_rgb(255_255_255/0.025)];
+  }
+
+  /* ---------------- Signature details ---------------- */
+
+  .brand-text {
+    background: linear-gradient(
+      104deg,
+      rgb(var(--brand-deep)),
+      rgb(var(--brand)) 46%,
+      rgb(var(--brand-bright))
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .brand-gradient {
+    background-image: linear-gradient(180deg, #ecd7a9 0%, #d9bc85 42%, #c4a063 100%);
+  }
+
+  .ring-gradient {
+    background: conic-gradient(
+      from 210deg,
+      #b28b4e,
+      #e6cd9b 26%,
+      #d6b77a 48%,
+      #55d6c2 74%,
+      #b28b4e
+    );
+  }
+
+  .orbit-line {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(var(--brand) / 0.55),
+      rgb(var(--accent) / 0.32),
+      transparent
+    );
+  }
+
+  .gold-rule {
+    background: linear-gradient(90deg, rgb(var(--brand) / 0.65), rgb(var(--accent) / 0.25), transparent);
+  }
+
+  .hairline {
+    background: linear-gradient(90deg, transparent, rgb(var(--line-strong) / 0.9), transparent);
+  }
+
+  .mesh-panel {
+    background-color: #0e1218;
+    background-image:
+      radial-gradient(ellipse 80% 55% at 18% 4%, rgb(214 183 122 / 0.22), transparent 62%),
+      radial-gradient(ellipse 60% 45% at 96% 22%, rgb(85 214 194 / 0.1), transparent 60%),
+      radial-gradient(ellipse 90% 60% at 60% 108%, rgb(178 139 78 / 0.14), transparent 66%),
+      linear-gradient(155deg, #0c1015 0%, #11161d 48%, #161d25 100%);
+  }
+
+  .mesh-panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.028) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.028) 1px, transparent 1px);
+    background-size: 96px 96px;
+    mask-image: radial-gradient(ellipse 80% 70% at 40% 30%, black, transparent 78%);
+  }
+
+  .hero-sheen {
+    background-image:
+      linear-gradient(120deg, rgb(255 255 255 / 0.16), transparent 44%),
+      radial-gradient(circle at 88% 8%, rgb(var(--brand) / 0.2), transparent 38%);
+  }
+
+  .glow-dot {
+    box-shadow:
+      0 0 0 3px rgb(var(--brand) / 0.14),
+      0 0 16px rgb(var(--brand) / 0.32);
+  }
+
+  /* ---------------- Launch experience ---------------- */
+
+  .launch-obsidian {
+    background-color: #0a0d12;
+    background-image:
+      linear-gradient(180deg, rgb(255 255 255 / 0.025), transparent 30%),
+      radial-gradient(ellipse 80% 60% at 50% 108%, rgb(178 139 78 / 0.1), transparent 70%);
+  }
+
+  .launch-pearl {
+    background-color: #f5f2ea;
+    background-image:
+      linear-gradient(180deg, rgb(255 255 255 / 0.65), transparent 36%),
+      radial-gradient(ellipse 90% 60% at 50% 110%, rgb(178 139 78 / 0.1), transparent 72%),
+      radial-gradient(ellipse 60% 45% at 86% 12%, rgb(22 142 131 / 0.05), transparent 66%);
+  }
+
+  .launch-grid {
+    background-image:
+      linear-gradient(to right, rgb(var(--ink) / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--ink) / 0.045) 1px, transparent 1px);
+    background-size: 88px 88px;
+    mask-image: radial-gradient(ellipse 62% 56% at 50% 44%, black, transparent 78%);
+  }
+
+  .dark .launch-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  }
+
+  /* ---------------- Utility surfaces ---------------- */
+
+  .skeleton {
+    @apply relative overflow-hidden rounded-xl bg-line/45 dark:bg-white/[0.055];
+  }
+
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgb(var(--elevated) / 0.75), transparent);
+    animation: shimmer 1.9s infinite;
+  }
+
+  .hide-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .safe-bottom {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .safe-top {
+    padding-top: max(0.25rem, env(safe-area-inset-top));
+  }
+
+  .mobile-feed-viewport {
+    height: calc(100dvh - 9.25rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+
+  .messages-viewport {
+    height: calc(100dvh - 10.5rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .tap-target {
+    @apply min-h-[44px] min-w-[44px];
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--line-strong)) transparent;
+  }
+
+  .bg-wash {
+    background-color: rgb(var(--wash) / 0.045);
+  }
+
+  .text-shadow-none {
+    text-shadow: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--line-strong) / 0.7);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--muted) / 0.5);
+  background-clip: padding-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
